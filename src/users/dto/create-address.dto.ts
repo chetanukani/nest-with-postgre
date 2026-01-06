@@ -1,8 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsEnum, IsLatitude, IsLongitude, IsNotEmpty, IsNumber, IsString, IsUUID, } from "class-validator";
+import { IsEnum, IsLatitude, IsLongitude, IsNotEmpty, IsNumber, IsString } from "class-validator";
 import { AddressType } from "../enums/address.enum";
-import { Type } from "class-transformer";
-import { User } from "../entities/user.entity";
 
 export class CreateAddressDto {
     @ApiProperty({ example: 'A105' })
@@ -33,16 +31,17 @@ export class CreateAddressDto {
     @IsNotEmpty()
     landmark: string
 
-    @ApiProperty({ example: 23.03377958837118 })
+    @ApiProperty({ example: '23.03377958837118' })
     @IsNotEmpty()
-    @IsNumber()
+    @IsString()
     @IsLatitude()
-    lat: number
+    lat: string
 
-    @ApiProperty({ example: 72.51992128541863 })
+    @ApiProperty({ example: '72.51992128541863' })
     @IsNotEmpty()
+    @IsString()
     @IsLongitude()
-    lng: number
+    lng: string
 
     @ApiProperty({ example: 'Ahmedabad' })
     @IsNotEmpty()
@@ -64,10 +63,5 @@ export class CreateAddressDto {
 
     @IsEnum(AddressType)
     type: AddressType = AddressType.HOME
-
-    @IsNotEmpty()
-    @IsUUID()
-    @Type(() => User)
-    buyer: User
 
 }

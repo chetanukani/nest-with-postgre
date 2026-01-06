@@ -8,13 +8,29 @@ import { PageOptionsDto } from '../common/dtos/page-options.dto';
 import { PageDto } from '../common/dtos/page.dto';
 import { PageMetaDto } from '../common/dtos/page-meta.dto';
 import * as bcrypt from 'bcrypt';
+import { Address } from './entities/address.entity';
+import { CreateAddressDto } from './dto/create-address.dto';
 
 @Injectable()
 export class UsersService {
   constructor(
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
+    @InjectRepository(Address)
+    private readonly addressRepository: Repository<Address>,
   ) { }
+
+  async createAddress(userId: string, createAddressDto: CreateAddressDto): Promise<Address> {
+    const address = this.addressRepository.create({
+      ...createAddressDto,
+      buyer: { id: userId } as User,
+    });
+    return await this.addressRepository.save(address);
+  }
+
+  async getAllAddress(userId: string): Promise<Address[] | null> {
+    return await this.addressRepository.find({ where: { buyer: { id: userId } } })
+  }
 
   async create(createUserDto: CreateUserDto): Promise<User> {
     const user = this.userRepository.create(createUserDto);

@@ -26,10 +26,10 @@ export class Address {
     landmark: string
 
     @Column()
-    lat: number
+    lat: string
 
     @Column()
-    lng: number
+    lng: string
 
     @Column()
     city: string

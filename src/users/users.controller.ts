@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe, Query } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe, Query, UseGuards } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -6,11 +6,32 @@ import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { User } from './entities/user.entity';
 import { PageOptionsDto } from '../common/dtos/page-options.dto';
 import { PageDto } from '../common/dtos/page.dto';
+import { CreateAddressDto } from './dto/create-address.dto';
+import { Address } from './entities/address.entity';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { CurrentUser } from '../auth/decorators/current-user.decorator';
 
 @ApiTags('users')
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) { }
+
+  @Post('address')
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Create address for user' })
+  @ApiResponse({ status: 201, description: 'The address has been successfully created.', type: Address })
+  createAddress(@CurrentUser('userId') userId: string, @Body() createAddressDto: CreateAddressDto) {
+    return this.usersService.createAddress(userId, createAddressDto);
+  }
+
+  @Get('address')
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Get all addresses for user' })
+  @ApiResponse({ status: 200, description: 'Return all address', type: Address })
+  getAddress(@CurrentUser('userId') userId: string) {
+    return this.usersService.getAllAddress(userId);
+  }
+
 
   @Post()
   @ApiOperation({ summary: 'Create user' })
