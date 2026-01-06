@@ -1,5 +1,6 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { User } from "./user.entity"
+import { AddressType } from "../enums/address.enum";
 
 @Entity('address')
 export class Address {
@@ -44,11 +45,12 @@ export class Address {
 
     @Column({
         type: 'enum',
-        enum: ['HOME', 'OFFICE', 'OTHER'],
-        default: 'HOME'
+        enum: AddressType,
+        default: AddressType.HOME
     })
-    type: string
+    type: AddressType
 
+    @ManyToOne(() => User, (user) => user.addresses)
     buyer: User
 
     @CreateDateColumn()

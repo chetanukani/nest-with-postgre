@@ -1,6 +1,7 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, BeforeInsert, BeforeUpdate } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, BeforeInsert, BeforeUpdate, OneToMany } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { UserRole } from '../enums/user-role.enum';
+import { Address } from './address.entity';
 
 @Entity('buyers')
 export class User {
@@ -37,6 +38,9 @@ export class User {
 
     @Column({ nullable: true, select: false })
     currentHashedRefreshToken?: string;
+
+    @OneToMany(() => Address, (address) => address.buyer)
+    addresses: Address[]
 
 
     @BeforeInsert()
